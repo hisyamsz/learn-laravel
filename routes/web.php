@@ -1,0 +1,134 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MataKuliahController;
+use App\Http\Controllers\LaboratoriumController;
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PerpusAuthController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+// ==========================================
+// PERTEMUAN 14: LATIHAN SISTEM PORTAL AKADEMIK MULTI-ROLE
+// ==========================================
+Route::get('/register', [AuthController::class, 'tampilRegister']);
+Route::post('/register', [AuthController::class, 'prosesRegister']);
+Route::get('/login', [AuthController::class, 'tampilLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'prosesLogin']);
+
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [AuthController::class, 'dashboard']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::get('/panel-admin', function () {
+        return "<h1>Panel Ruang Server Admin</h1><p>Halo Admin! Kamu memiliki hak akses penuh di halaman ini.</p><a href='/dashboard'>Kembali ke Dashboard</a>";
+    })->middleware('role:admin');
+
+    Route::get('/krs-mahasiswa', function () {
+        return "<h1>Halaman Pengisian KRS Mahasiswa</h1><p>Silakan pilih mata kuliah sesuai peminatan kamu semester ini.</p><a href='/dashboard'>Kembali ke Dashboard</a>";
+    })->middleware('role:mahasiswa');
+});
+
+// ==========================================
+// PERTEMUAN 14: TUGAS E-PERPUSTAKAAN KAMPUS (MULTI-ROLE)
+// ==========================================
+Route::prefix('perpus')->group(function () {
+    Route::get('/register', [PerpusAuthController::class, 'register']);
+    Route::post('/register', [PerpusAuthController::class, 'simpanRegister']);
+    Route::get('/login', [PerpusAuthController::class, 'login'])->name('perpus.login');
+    Route::post('/login', [PerpusAuthController::class, 'cekLogin']);
+    Route::post('/logout', [PerpusAuthController::class, 'logout']);
+
+    Route::get('/dashboard', [PerpusAuthController::class, 'dashboard'])->middleware('auth');
+
+    Route::get('/kelola-buku', function () {
+        return "<h1>Panel Kelola Koleksi Buku</h1><p>Selamat datang, Pustakawan! Anda memiliki wewenang untuk menambah, memperbarui, dan menghapus inventaris buku.</p><a href='/perpus/dashboard'>&laquo; Kembali ke Dashboard Perpustakaan</a>";
+    })->middleware(['auth', 'role:pustakawan']);
+
+    Route::get('/pinjam-buku', function () {
+        return "<h1>Layanan Peminjaman Buku</h1><p>Selamat datang, Anggota! Anda dapat melihat katalog dan mengajukan peminjaman buku.</p><a href='/perpus/dashboard'>&laquo; Kembali ke Dashboard Perpustakaan</a>";
+    })->middleware(['auth', 'role:anggota']);
+});
+
+// ==========================================
+// PERTEMUAN 13: MVC MATA KULIAH & LABORATORIUM
+// ==========================================
+Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
+Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail']);
+
+Route::prefix('matakuliah')->group(function () {
+    Route::get('/', [MataKuliahController::class, 'index']);
+    Route::get('/{kode}', [MataKuliahController::class, 'detail']);
+});
+
+Route::prefix('laboratorium')->group(function () {
+    Route::get('/', [LaboratoriumController::class, 'index']);
+    Route::get('/detail/{kode}', [LaboratoriumController::class, 'detail']);
+    Route::get('/status/{status?}', [LaboratoriumController::class, 'statusLab']);
+});
+
+// ==========================================
+// PERTEMUAN 12 & PRAKTIK SEBELUMNYA
+// ==========================================
+Route::get("/salam", function () {
+    return "Selamat pagi, laravel";
+});
+
+Route::get("info-kampus", function () {
+    return "Info kampus dot com";
+});
+
+Route::get('nilai/{matkul}/{nilai}', function ($matkul, $skor) {
+    return "Mata kuliah: " . $matkul . "<br> Nilai Akhir: " . $skor;
+});
+
+Route::get('/katalog/{kategori?}', function ($kategori = "Semua kategori") {
+    return "Menampilkan daftar produk untuk kategori: <b>" . $kategori . "</b>";
+});
+
+Route::get('/cek-nim/{nim}', function ($nim) {
+    return "NIM Mahasiswa valid: " . $nim;
+})->where('nim', '[0-9]+');
+
+Route::get('/biodata', function () {
+    return view('biodata', [
+        'nim'      => '231011401796',
+        'nama'     => 'Hisyam Santoso',
+        'prodi'    => 'Teknik Informatika',
+        'semester' => 7
+    ]);
+});
+
+Route::prefix('admin')->group(function () {
+    Route::get('/dosen', function () {
+        return "Halaman Manajemen Data Dosen (Panel Admin)";
+    });
+
+    Route::get('/jadwal', function () {
+        return "Halaman Pengaturan Jadwal Kuliah (Panel Admin)";
+    });
+});
+
+Route::prefix('perpustakaan')->group(function () {
+    Route::get('/', function () {
+        return view('perpus_beranda', [
+            'nama_perpus' => 'Perpustakaan Digital Universitas',
+            'alamat'      => 'Gedung Rektorat Lantai 2'
+        ]);
+    });
+
+    Route::get('/koleksi', function () {
+        return view('perpus_koleksi');
+    });
+
+    Route::get('/buku/{judul}', function ($judul) {
+        $judul_rapi = str_replace('-', ' ', $judul);
+        return "<h2>Detail Informasi Buku</h2>
+            <p>Judul Buku yang Anda pilih: <b>" . $judul_rapi . "</b></p>
+            <p>Status Ketersediaan: <span style='color:green;'>Tersedia di Rak A2</span></p>
+            <a href='" . url('/perpustakaan/koleksi') . "'>&laquo; Kembali ke Koleksi Buku</a>";
+    });
+});
