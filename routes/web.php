@@ -7,6 +7,8 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\PerpusAuthController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\PerpusLaporanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -59,6 +61,13 @@ Route::prefix('perpus')->group(function () {
     Route::get('/katalog-api', function () {
         return view('perpus_katalog_api');
     });
+
+    // ==========================================
+    // PERTEMUAN 17: Laporan Inventaris Buku
+    // ==========================================
+    Route::get('/laporan', [PerpusLaporanController::class, 'index']);
+    Route::get('/laporan/pdf', [PerpusLaporanController::class, 'exportPdf']);
+    Route::get('/laporan/excel', [PerpusLaporanController::class, 'exportExcel']);
 });
 
 // ==========================================
@@ -157,4 +166,13 @@ Route::prefix('uji-nilai')->group(function () {
         NilaiAkademikController::class,
         'hitungIp'
     ]);
+});
+
+// ==========================================
+// PERTEMUAN 17: Laporan Kas HIMATIF
+// ==========================================
+Route::prefix('laporan')->group(function () {
+    Route::get('/', [LaporanController::class, 'index']);
+    Route::get('/pdf', [LaporanController::class, 'exportPdf']);
+    Route::get('/excel', [LaporanController::class, 'exportExcel']);
 });

@@ -127,11 +127,25 @@ Jika ingin membuat proyek serupa dari awal:
   php artisan db:seed --class=Pertemuan15Seeder
   ```
 
+### 4. Pertemuan 17: Membuat Laporan pada Aplikasi Web (PDF, Excel/CSV & Print)
+* **Latihan 17 — Laporan Kas & Transaksi Himpunan Mahasiswa (`/laporan`)**:
+  * `GET /laporan` : Halaman laporan kas interaktif dengan filter kategori (`Semua`, `Pemasukan`, `Pengeluaran`), ringkasan otomatis, serta tombol Cetak Langsung (`window.print()` & `@media print`).
+  * `GET /laporan/pdf?kategori=...&mode=stream|download` : Pratinjau inline atau unduh PDF resmi A4 portrait ber-kop surat HIMATIF via `barryvdh/laravel-dompdf` (`Laporan-Kas-{kategori}-{Ymd}.pdf`).
+  * `GET /laporan/excel?kategori=...` : Ekspor CSV UTF-8 BOM berpemisah titik koma (`;`) beserta baris rekapitulasi via `response()->streamDownload()` (`Laporan-Kas-{kategori}-{Ymd}.csv`).
+* **Tugas 17 — Laporan Inventaris & Stok Koleksi Buku E-Perpustakaan (`/perpus/laporan`)**:
+  * `GET /perpus/laporan` : Halaman laporan inventaris berbasis tabel `bukus` dengan filter Status Ketersediaan Stok (`Semua`, `Tersedia` `> 5`, `Menipis` `1-5`, `Habis` `0`), juga ditautkan dari `/perpus/dashboard`.
+  * `GET /perpus/laporan/pdf?status=...&mode=stream|download` : Pratinjau atau unduh PDF resmi ber-kop surat *Perpustakaan Digital Universitas* (`Laporan-Buku-Perpus-{status}-{Ymd}.pdf`).
+  * `GET /perpus/laporan/excel?status=...` : Ekspor CSV UTF-8 BOM berpemisah `;` dengan ringkasan stok (`Laporan-Buku-Perpus-{status}-{Ymd}.csv`).
+* **Seeding Pertemuan 17 (MySQL Lokal)**:
+  ```bash
+  php artisan db:seed --class=Pertemuan17Seeder
+  ```
+
 ## Pengujian otomatis
-Proyek ini dilengkapi pengujian fitur (Feature Tests) untuk memastikan seluruh rute, proteksi middleware, otorisasi role, alur autentikasi, dan layanan RESTful API bekerja sesuai spesifikasi.
+Proyek ini dilengkapi pengujian fitur (Feature Tests) untuk memastikan seluruh rute, proteksi middleware, otorisasi role, alur autentikasi, layanan RESTful API, dan pelaporan web (PDF, CSV, Print) bekerja sesuai spesifikasi.
 
 Jalankan perintah berikut:
 ```bash
 php artisan test
 ```
-Seluruh 28 pengujian akan dijalankan secara otomatis dengan output status `PASS`.
+Seluruh 37 pengujian akan dijalankan secara otomatis dengan output status `PASS`.
