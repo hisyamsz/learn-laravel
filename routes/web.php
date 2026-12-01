@@ -5,6 +5,7 @@ use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\LaboratoriumController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\PerpusAuthController;
 
 Route::get('/', function () {
@@ -12,7 +13,7 @@ Route::get('/', function () {
 });
 
 // ==========================================
-// PERTEMUAN 14: LATIHAN SISTEM PORTAL AKADEMIK MULTI-ROLE
+// PERTEMUAN 14
 // ==========================================
 Route::get('/register', [AuthController::class, 'tampilRegister']);
 Route::post('/register', [AuthController::class, 'prosesRegister']);
@@ -33,7 +34,7 @@ Route::middleware('auth')->group(function () {
 });
 
 // ==========================================
-// PERTEMUAN 14: TUGAS E-PERPUSTAKAAN KAMPUS (MULTI-ROLE)
+// PERTEMUAN 14
 // ==========================================
 Route::prefix('perpus')->group(function () {
     Route::get('/register', [PerpusAuthController::class, 'register']);
@@ -54,7 +55,7 @@ Route::prefix('perpus')->group(function () {
 });
 
 // ==========================================
-// PERTEMUAN 13: MVC MATA KULIAH & LABORATORIUM
+// PERTEMUAN 13
 // ==========================================
 Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
 Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail']);
@@ -71,7 +72,7 @@ Route::prefix('laboratorium')->group(function () {
 });
 
 // ==========================================
-// PERTEMUAN 12 & PRAKTIK SEBELUMNYA
+// PERTEMUAN 12 
 // ==========================================
 Route::get("/salam", function () {
     return "Selamat pagi, laravel";
@@ -131,4 +132,15 @@ Route::prefix('perpustakaan')->group(function () {
             <p>Status Ketersediaan: <span style='color:green;'>Tersedia di Rak A2</span></p>
             <a href='" . url('/perpustakaan/koleksi') . "'>&laquo; Kembali ke Koleksi Buku</a>";
     });
+});
+
+// ==========================================
+// PERTEMUAN 16
+// ==========================================
+Route::prefix('uji-nilai')->group(function () {
+    Route::get('/', [NilaiAkademikController::class, 'index']);
+    Route::get('/hitung/{nim}', [
+        NilaiAkademikController::class,
+        'hitungIp'
+    ]);
 });
