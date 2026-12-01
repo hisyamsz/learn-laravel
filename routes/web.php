@@ -52,6 +52,20 @@ Route::prefix('perpus')->group(function () {
     Route::get('/pinjam-buku', function () {
         return "<h1>Layanan Peminjaman Buku</h1><p>Selamat datang, Anggota! Anda dapat melihat katalog dan mengajukan peminjaman buku.</p><a href='/perpus/dashboard'>&laquo; Kembali ke Dashboard Perpustakaan</a>";
     })->middleware(['auth', 'role:anggota']);
+
+    // ==========================================
+    // PERTEMUAN 15: Web Client Katalog Buku API
+    // ==========================================
+    Route::get('/katalog-api', function () {
+        return view('perpus_katalog_api');
+    });
+});
+
+// ==========================================
+// PERTEMUAN 15: Portal Konsumen API Mahasiswa
+// ==========================================
+Route::get('/client-mahasiswa', function () {
+    return view('client_mahasiswa');
 });
 
 // ==========================================

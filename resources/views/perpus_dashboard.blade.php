@@ -118,6 +118,7 @@
         <div class="nav-links">
             <a href="{{ url('/perpus/kelola-buku') }}" class="btn-nav">Kelola Koleksi Buku (Khusus Pustakawan)</a>
             <a href="{{ url('/perpus/pinjam-buku') }}" class="btn-nav">Peminjaman Buku (Khusus Anggota)</a>
+            <a href="{{ url('/perpus/katalog-api') }}" class="btn-nav">Katalog Buku API (Pertemuan 15)</a>
         </div>
     </div>
 

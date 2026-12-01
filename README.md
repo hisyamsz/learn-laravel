@@ -105,11 +105,33 @@ Jika ingin membuat proyek serupa dari awal:
   * `GET /perpus/kelola-buku` : Akses khusus role `pustakawan` (role lain menerima HTTP 403).
   * `GET /perpus/pinjam-buku` : Akses khusus role `anggota` (role lain menerima HTTP 403).
 
+### 3. Pertemuan 15: RESTful API & Portal Web Konsumen
+* **RESTful API Data Mahasiswa (`/api/mahasiswa`)**:
+  * `GET /api/mahasiswa` : Mengambil seluruh data mahasiswa (urutan `id` ascending, HTTP `200`).
+  * `POST /api/mahasiswa` : Menambah data mahasiswa baru (`nim`, `nama`, `jurusan`, `ipk` -> HTTP `201` atau `422`).
+  * `GET /api/mahasiswa/{id}` : Mengambil detail satu mahasiswa (HTTP `200` atau `404`).
+  * `PUT|PATCH /api/mahasiswa/{id}` : Memperbarui data mahasiswa (HTTP `200`, `404`, atau `422`).
+  * `DELETE /api/mahasiswa/{id}` : Menghapus data mahasiswa (HTTP `200` atau `404`).
+* **RESTful API Katalog Buku E-Perpustakaan (`/api/buku`)**:
+  * `GET /api/buku` : Mengambil seluruh katalog buku (urutan `id` ascending, HTTP `200`).
+  * `POST /api/buku` : Menambah data buku baru (`kode_buku`, `judul_buku`, `penulis`, `stok` -> HTTP `201` atau `422`).
+  * `GET /api/buku/{id}` : Mengambil detail satu buku (HTTP `200` atau `404`).
+  * `PUT|PATCH /api/buku/{id}` : Memperbarui data atau stok buku (HTTP `200`, `404`, atau `422`).
+  * `DELETE /api/buku/{id}` : Menghapus data buku (HTTP `200` atau `404`).
+* **Portal Web Client (Fetch API)**:
+  * `GET /client-mahasiswa` : Portal Konsumen RESTful API Mahasiswa (publik, mendukung `GET`, `POST`, `PUT`, `DELETE`).
+  * `GET /perpus/katalog-api` : Portal Web Client Katalog Buku E-Perpustakaan (publik, mendukung `GET`, `POST`, `PUT`, `DELETE`, juga ditautkan dari `/perpus/dashboard`).
+* **Migrasi & Seeding MySQL Lokal**:
+  ```bash
+  php artisan migrate
+  php artisan db:seed --class=Pertemuan15Seeder
+  ```
+
 ## Pengujian otomatis
-Proyek ini dilengkapi pengujian fitur (Feature Tests) untuk memastikan seluruh rute, proteksi middleware, otorisasi role, dan alur autentikasi bekerja sesuai spesifikasi.
+Proyek ini dilengkapi pengujian fitur (Feature Tests) untuk memastikan seluruh rute, proteksi middleware, otorisasi role, alur autentikasi, dan layanan RESTful API bekerja sesuai spesifikasi.
 
 Jalankan perintah berikut:
 ```bash
 php artisan test
 ```
-Seluruh 15 pengujian akan dijalankan secara otomatis dengan output status `PASS`.
+Seluruh 28 pengujian akan dijalankan secara otomatis dengan output status `PASS`.

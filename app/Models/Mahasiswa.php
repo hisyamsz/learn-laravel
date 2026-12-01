@@ -2,9 +2,17 @@
 
 namespace App\Models;
 
-class Mahasiswa
+use Illuminate\Database\Eloquent\Model;
+
+class Mahasiswa extends Model
 {
-    // Properti statis berisi kumpulan data mahasiswa
+    protected $fillable = [
+        'nim',
+        'nama',
+        'jurusan',
+        'ipk',
+    ];
+
     private static $data_mahasiswa = [
         [
             'nim' => '2410114001',
