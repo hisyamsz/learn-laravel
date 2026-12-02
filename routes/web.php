@@ -11,8 +11,12 @@ use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PerpusLaporanController;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('home');
+})->name('home');
+
+Route::get('/home2', function () {
+    return view('home2');
+})->name('home2');
 
 // ==========================================
 // PERTEMUAN 14
